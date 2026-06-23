@@ -1,0 +1,36 @@
+# Core dependencies for local media workers
+python-dotenv>=1.1.1
+rich>=13.7.0
+hashids>=1.3.1
+aio-pika>=9.3.1
+redis[async]>=5.0.1
+motor>=3.3.2
+pymongo>=4.6.0
+boto3>=1.34.44
+botocore>=1.34.44
+psutil>=5.9.6
+
+# Database
+sqlalchemy[asyncio]>=2.0.0
+asyncpg>=0.29.0
+psycopg2-binary>=2.9.0
+
+# Image processing
+Pillow>=10.2.0
+numpy>=1.24.0
+python-magic-bin>=0.4.14; sys_platform == "win32"
+python-magic>=0.4.27; sys_platform != "win32"
+
+# Optional HEIF support
+pillow-heif>=0.13.0
+
+# Video processing (bundled ffmpeg/ffprobe when system binaries are missing)
+static-ffmpeg>=2.13; sys_platform == "win32"
+
+# Optional GPU (install manually if needed):
+# opencv-python>=4.8.0
+# cupy-cuda12x>=12.0.0
+
+# Worker-specific (install from subfolder for full deps):
+# pip install -r media_workers/media-image-worker/requirements.txt
+# pip install -r media_workers/media-video-worker/requirements.txt
